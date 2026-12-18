@@ -1,0 +1,288 @@
+/* Minimal Light (CC0 1.0), including the sidebar and publication styling
+   from https://github.com/liyitang22/liyitang22.github.io. */
+@font-face {
+  font-family: 'Crimson Pro';
+  src: url('assets/crimson-pro.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Crimson Pro';
+  src: url('assets/crimson-pro-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: #fff;
+  --text: #595959;
+  --strong: #222;
+  --muted: #666;
+  --heading: #043361;
+  --link: #1676a6;
+  --theme: #002d72;
+  --border: rgb(0 45 114 / 14%);
+  --nav-bg: rgb(4 51 97 / 3.5%);
+  --nav-hover: rgb(4 51 97 / 9%);
+  --nav-text: #4d6175;
+  --code-bg: #f8f8f8;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.5 'Crimson Pro', Georgia, serif;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--heading); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+button { font: inherit; cursor: pointer; }
+p, ul, figure, pre { margin: 0 0 1.25rem; }
+strong { color: var(--strong); font-weight: 600; }
+h1, h2, h3 { color: var(--heading); line-height: 1.12; }
+h1 { margin: 0 0 1.25rem; font-size: 1.75rem; font-weight: 500; }
+h2 { margin: 1.875rem 0 1.125rem; font-size: 1.57rem; font-weight: 500; }
+h3 { margin: 0; font-size: 1.075rem; font-weight: 600; }
+h2[id], h3[id], article[id], section[id] { scroll-margin-top: 1.1rem; }
+ul { padding-left: 1.5rem; }
+sub { line-height: 0; }
+
+.wrapper {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 650px);
+  justify-content: space-between;
+  gap: 2rem;
+  width: min(100% - 2rem, 960px);
+  margin: 0 auto;
+  padding: 4rem 0 3.125rem;
+}
+
+.profile {
+  position: sticky;
+  top: 4rem;
+  align-self: start;
+  padding-top: 1.25rem;
+  text-align: center;
+}
+
+.avatar {
+  position: relative;
+  display: inline-block;
+  width: 6.55rem;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.avatar img {
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transform: scale(1.2);
+  transform-origin: 30% 15%;
+}
+
+.avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/jingchen-nie-guitar.jpg") 56% top / 167% auto no-repeat;
+  opacity: 0;
+  transition: opacity .18s ease;
+  pointer-events: none;
+}
+
+.avatar:hover::after,
+.avatar:focus-visible::after { opacity: 1; }
+
+.profile p { margin: 0; }
+.position { font-size: 1.1rem; }
+.affiliation, .email a { color: var(--text); }
+.profile .email { font: .875rem/1.55 ui-monospace, monospace; overflow-wrap: anywhere; }
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: .28rem;
+  width: 82%;
+  max-width: 185px;
+  margin: 1.15rem auto .45rem;
+}
+
+.sidebar-nav .sidebar-nav-label {
+  margin: 0 0 .34rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0 0 .32rem .2rem;
+  color: var(--heading);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.sidebar-nav a {
+  padding: .42rem .55rem .42rem .78rem;
+  border-left: 3px solid var(--border);
+  border-radius: 0 6px 6px 0;
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  text-align: left;
+  font-size: .94rem;
+  line-height: 1.25;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.sidebar-nav a:hover {
+  border-left-color: var(--heading);
+  background: var(--nav-hover);
+  color: var(--heading);
+}
+
+.content { min-width: 0; }
+.content section > p:not(.section-note) { line-height: 1.72; }
+
+.section-note { margin-bottom: .85rem; color: var(--muted); font-size: .875rem; }
+.paper sup { line-height: 0; vertical-align: .25em; font-weight: 700; }
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  margin-bottom: 1.45rem;
+}
+
+.entry:not(:has(.entry-media)) { grid-template-columns: minmax(0, 1fr); }
+.entry-text { min-width: 0; }
+.entry-text p { margin: .16rem 0 0; }
+.entry-media { min-width: 0; margin: 0; }
+
+.teaser {
+  position: relative;
+  display: block;
+  border-radius: 8px;
+  box-shadow: 3px 3px 6px rgb(0 0 0 / 24%);
+  overflow: hidden;
+}
+
+.teaser img { display: block; width: 100%; height: auto; }
+
+.badge {
+  display: inline-block;
+  margin-bottom: .35rem;
+  padding: .23rem .75rem;
+  border-radius: .125rem;
+  background: var(--theme);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.paper .teaser {
+  background: #fff;
+  padding: .45rem;
+  cursor: zoom-in;
+}
+
+.paper .teaser img {
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+}
+
+.authors a { color: inherit; white-space: nowrap; }
+.authors a:hover, .authors a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.first-author-highlight { color: inherit; font-weight: 700; }
+
+.paper-links, .text-links { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
+.paper-links { margin-top: .45rem; }
+
+.paper-links a, .paper-toggle, .copy-button {
+  padding: .08rem .5rem;
+  border: 1px solid currentColor;
+  border-radius: .15rem;
+  background: transparent;
+  color: var(--strong);
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.25;
+}
+
+.paper-links a:hover, .paper-toggle:hover, .copy-button:hover,
+.paper-toggle[aria-expanded='true'] { color: var(--link); }
+
+.entry-text .abstract { margin-top: .6rem; font-style: italic; }
+.citation { margin-top: .6rem; }
+.citation pre {
+  overflow-x: auto;
+  margin-bottom: .4rem;
+  padding: .65rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--code-bg);
+  color: var(--strong);
+  font-size: .75rem;
+}
+
+.copy-status { font-size: .875rem; color: var(--muted); }
+.content footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #20212b;
+    --text: #dadbdf;
+    --strong: #eeeff0;
+    --muted: #b8c3d0;
+    --heading: #3eb7f0;
+    --link: #3eb7f0;
+    --theme: #7ad2ff;
+    --border: rgb(62 183 240 / 24%);
+    --nav-bg: rgb(62 183 240 / 6%);
+    --nav-hover: rgb(62 183 240 / 13%);
+    --nav-text: #b8c3d0;
+    --code-bg: #292b38;
+  }
+
+  .badge { background: #176185; }
+}
+
+@media (max-width: 960px) {
+  .wrapper { display: block; width: min(100% - 2rem, 650px); padding-top: 2rem; }
+  .profile { position: static; padding-top: 0; margin-bottom: 1.5rem; }
+  .content { border-top: 1px solid var(--border); }
+  .entry { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .wrapper { padding-top: 1.25rem; }
+  .avatar { width: 5.1rem; }
+  .entry { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .entry-media { width: min(100%, 270px); }
+  .paper .entry-media { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar::after,
+  .sidebar-nav a { transition: none; }
+}
+
+@media print {
+  body { background: #fff; color: #222; font-size: 11pt; }
+  a, h1, h2, h3 { color: #222; }
+}
